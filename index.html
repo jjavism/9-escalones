@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOVE 9 Escalones | Aceite de Oliva Virgen Extra Premium</title>
+    <meta name="description" content="Descubre 9 Escalones, el Aceite de Oliva Virgen Extra galardonado. Un viaje sensorial a través de 9 niveles de maduración y pureza artesanal. Compra online oro líquido mediterráneo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FDFBF7;
+            --color-primary: #1E3524;
+            --color-secondary: #3A5A40;
+            --color-accent: #D4AF37;
+            --color-text: #1A1A1A;
+            --color-white: #FFFFFF;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; background-color: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+        body { overflow-x: hidden; padding-top: 80px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 2.5rem; font-weight: 600; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.3s ease; border: 1px solid transparent; }
+        .btn--primary { background-color: var(--color-primary); color: var(--color-bg); }
+        .btn--primary:hover { background-color: var(--color-accent); color: var(--color-primary); }
+        .btn--secondary { background-color: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+        .btn--secondary:hover { background-color: var(--color-primary); color: var(--color-white); }
+        .btn--full { width: 100%; }
+
+        .header { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; background-color: rgba(253, 251, 247, 0.95); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .header__container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .header__logo { font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none; letter-spacing: 2px; }
+        .header__menu { display: flex; list-style: none; gap: 2rem; }
+        .header__link { text-decoration: none; color: var(--color-text); font-weight: 500; }
+        .header__cart-toggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; position: relative; }
+        .header__cart-toggle span { position: absolute; top: -5px; right: -10px; background: var(--color-accent); color: var(--color-primary); font-size: 0.75rem; padding: 2px 6px; border-radius: 50%; font-weight: bold; }
+
+        .cart-drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100%; background: var(--color-white); box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 200; transition: right 0.4s ease; padding: 2rem; }
+        .cart-drawer--open { right: 0; }
+        .cart-drawer__content { display: flex; flex-direction: column; height: 100%; }
+        .cart-drawer__header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EEE; padding-bottom: 1rem; margin-bottom: 1rem; }
+        .cart-drawer__close { background: none; border: none; font-size: 2rem; cursor: pointer; }
+        .cart-drawer__items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #FAFAFA; }
+
+        .hero { padding: 4rem 2rem; }
+        .hero__container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .hero__tagline { color: var(--color-accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 1rem; }
+        .hero__title { font-family: var(--font-title); font-size: 3.5rem; color: var(--color-primary); line-height: 1.2; margin-bottom: 1.5rem; }
+        .hero__subtitle { font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.6; color: #444; }
+        .hero__actions-row { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        .hero__guarantees { display: flex; gap: 1.5rem; font-size: 0.85rem; color: var(--color-secondary); font-weight: bold; }
+        .hero__image-wrapper img { width: 100%; border-radius: 4px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .storytelling { background-color: var(--color-primary); color: var(--color-bg); padding: 5rem 2rem; }
+        .storytelling__container { max-width: 1200px; margin: 0 auto; }
+        .storytelling__header { text-align: center; margin-bottom: 4rem; }
+        .storytelling__header h2 { font-family: var(--font-title); font-size: 2.5rem; margin-bottom: 1rem; }
+        .storytelling__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .storytelling__step { border-left: 1px solid rgba(255,255,255,0.2); padding-left: 1.5rem; }
+        .storytelling__num { font-family: var(--font-title); font-size: 2rem; color: var(--color-accent); display: block; }
+
+        .products { padding: 5rem 2rem; }
+        .products__container { max-width: 1200px; margin: 0 auto; }
+        .products__header { text-align: center; margin-bottom: 3rem; }
+        .products__header h2 { font-family: var(--font-title); font-size: 2.5rem; color: var(--color-primary); }
+        .products__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .product-card { background: var(--color-white); border: 1px solid #EEE; border-radius: 4px; overflow: hidden; }
+        .product-card__image img { width: 100%; height: 350px; object-fit: cover; }
+        .product-card__content { padding: 2rem; }
+        .product-card__badge { background: rgba(212,175,55,0.1); color: #B08D1A; padding: 4px 8px; font-size: 0.75rem; font-weight: bold; }
+        .product-card__price { font-size: 1.5rem; font-weight: bold; color: var(--color-primary); margin: 1rem 0; display: block; }
+        .product-card__action { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .quantity-selector { display: flex; border: 1px solid #DDD; }
+        .qty-btn { width: 40px; background: none; border: none; cursor: pointer; font-size: 1.2rem; }
+        .qty-input { width: 40px; text-align: center; border: none; }
+
+        .b2b { background: #F0EDE6; padding: 5rem 2rem; }
+        .b2b__container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .form { background: var(--color-white); padding: 2.5rem; border-radius: 4px; }
+        .form__group { margin-bottom: 1.25rem; }
+        .form__group label { display: block; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: bold; }
+        .form__group input { width: 100%; padding: 0.75rem; border: 1px solid #DDD; }
+
+        .footer { background: var(--color-primary); color: var(--color-bg); text-align: center; padding: 2rem; font-size: 0.9rem; }
+
+        .scroll-reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .scroll-reveal--visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero__container, .products__grid, .b2b__container, .storytelling__grid { grid-template-columns: 1fr; }
+            .header__menu { display: none; }
+            .hero__title { font-size: 2.2rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Aceite de Oliva Virgen Extra 9 Escalones Premium",
+      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80",
+      "description": "AOVE de recolección temprana de altitud, con notas sensoriales equilibradas de frutado verde y picor elegante.",
+      "brand": { "@type": "Brand", "name": "9 Escalones" },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "price": "29.00",
+        "availability": "https://schema.org/InStock",
+        "url": "https://9escalones.com"
+      },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "142" }
+    }
+    </script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__container">
+            <a href="#" class="header__logo">9 ESCALONES</a>
+            <nav class="header__nav">
+                <ul class="header__menu">
+                    <li><a href="#storytelling" class="header__link">El Origen</a></li>
+                    <li><a href="#tienda" class="header__link">Tienda</a></li>
+                    <li><a href="#testimonios" class="header__link">Opiniones</a></li>
+                    <li><a href="#distribuidores" class="header__link">Distribuidores</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="header__cart-toggle" id="cartToggle" aria-label="Ver carrito">
+                    🛒 <span id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer__content">
+            <div class="cart-drawer__header">
+                <h3>Tu Pedido Gourmet</h3>
+                <button id="cartClose" class="cart-drawer__close">&times;</button>
+            </div>
+            <div class="cart-drawer__items" id="cartItems">
+                <p class="cart-drawer__empty">Tu carrito está vacío. Empieza a ascender en sabor.</p>
+            </div>
+            <div class="cart-drawer__footer">
+                <div class="cart-drawer__total">
+                    <span>Total:</span>
+                    <span id="cartTotalAmount">0.00€</span>
+                </div>
+                <p class="cart-drawer__shipping-notice">✨ ¡Envío gratuito express incluido!</p>
+                <button class="btn btn--primary btn--full">Proceder al Pago Seguro</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero scroll-reveal">
+            <div class="hero__container">
+                <div class="hero__content">
+                    <span class="hero__tagline">Edición Limitada de Altura</span>
+                    <h1 class="hero__title">El sabor que asciende a la excelencia</h1>
+                    <p class="hero__subtitle">Un AOVE Premium de recolección temprana. Diseñado paso a paso a través de 9 niveles de pureza para conquistar los paladares más exigentes del mundo.</p>
+                    <div class="hero__actions-row">
+                        <a href="#tienda" class="btn btn--primary">Reservar Cosecha Actual</a>
+                        <a href="#storytelling" class="btn btn--secondary">Descubrir el Secreto</a>
+                    </div>
+                    <div class="hero__guarantees">
+                        <span>✓ Envío gratuito en 24/48h</span>
+                        <span>✓ Garantía de devolución</span>
+                    </div>
+                </div>
+                <div class="hero__image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80" alt="Botella Exclusiva de Aceite de Oliva Virgen Extra 9 Escalones">
+                </div>
+            </div>
+        </section>
+
+        <section id="storytelling" class="storytelling scroll-reveal">
+            <div class="storytelling__container">
+                <div class="storytelling__header">
+                    <h2>Los 9 Escalones de la Perfección</h2>
+                    <p>No hacemos aceite común. Escalamos la excelencia a través de un proceso riguroso de 9 fases críticas desde el árbol hasta tu mesa.</p>
+                </div>
+                <div class="storytelling__grid">
+                    <div class="storytelling__step">
+                        <span class="storytelling__num">01</span>
+                        <h3>Altitud Selecta</h3>
+                        <p>Olivares cultivados en terrazas a alturas extremas donde el aire puro protege el fruto de forma natural.</p>
+                    </div>
+                    <div class="storytelling__step">
+                        <span class="storytelling__num">05</span>
+                        <h3>Extracción en Frío Íntegra</h3>
+                        <p>Molturación a menos de 21°C en las primeras dos horas tras la recogida para blindar polifenoles y aromas.</p>
+                    </div>
+                    <div class="storytelling__step">
+                        <span class="storytelling__num">09</span>
+                        <h3>El Elíxir Filtrado</h3>
+                        <p>El noveno paso: un reposo en atmósfera controlada de nitrógeno antes de su embotellado numerado en vidrio opaco.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tienda" class="products scroll-reveal">
+            <div class="products__container">
+                <div class="products__header">
+                    <h2>Lleva la Alta Gastronomía a tu Mesa</h2>
+                    <p>Cada gota cuenta una historia de meticulosidad. Elige tu formato de alta conversión sensorial.</p>
+                </div>
+                <div class="products__grid">
+                    <article class="product-card" data-id="1" data-name="Edición Oro - Botella 500ml" data-price="29.00">
+                        <div class="product-card__image">
+                            <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=500&q=80" alt="Botella 9 Escalones Edición Oro 500ml">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__badge">El Más Vendido</span>
+                            <h3>Edición Oro — 500ml</h3>
+                            <p class="product-card__description">Notas de cata: Frutado verde intenso, matices de hierba recién cortada, tomatera y un picor elegante y equilibrado en garganta.</p>
+                            <div class="product-card__price-row">
+                                <span class="product-card__price">29,00€</span>
+                            </div>
+                            <div class="product-card__action">
+                                <div class="quantity-selector">
+                                    <button class="qty-btn qty-minus">-</button>
+                                    <input type="number" value="1" min="1" class="qty-input" aria-label="Cantidad">
+                                    <button class="qty-btn qty-plus">+</button>
+                                </div>
+                                <button class="btn btn--primary btn--add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-id="2" data-name="Estuche Trilogía Premium" data-price="79.00">
+                        <div class="product-card__image">
+                            <img src="https://images.unsplash.com/photo-1541256996761-85df2efaa164?auto=format&fit=crop&w=500&q=80" alt="Estuche Regalo Trilogía 9 Escalones">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__badge">Experiencia Gourmet</span>
+                            <h3>Estuche Trilogía Selección</h3>
+                            <p class="product-card__description">Tres botellas exclusivas que recorren los diferentes estadios de maduración de nuestras fincas escalonadas. Un regalo de lujo.</p>
+                            <div class="product-card__price-row">
+                                <span class="product-card__price">79,00€</span>
+                            </div>
+                            <div class="product-card__action">
+                                <div class="quantity-selector">
+                                    <button class="qty-btn qty-minus">-</button>
+                                    <input type="number" value="1" min="1" class="qty-input" aria-label="Cantidad">
+                                    <button class="qty-btn qty-plus">+</button>
+                                </div>
+                                <button class="btn btn--primary btn--add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="distribuidores" class="b2b scroll-reveal">
+            <div class="b2b__container">
+                <div class="b2b__content">
+                    <h2>¿Eres Distribuidor, Tienda Gourmet u Hotel de Lujo?</h2>
+                    <p>Ofrecemos condiciones exclusivas, asignación de cupos de cosecha anuales y soporte de marca premium para establecimientos seleccionados.</p>
+                </div>
+                <div class="b2b__form-wrapper">
+                    <form class="form" id="b2bForm">
+                        <div class="form__group">
+                            <label for="name">Nombre Completo</label>
+                            <input type="text" id="name" required placeholder="Ej. Javier Sotomayor">
+                        </div>
+                        <div class="form__group">
+                            <label for="company">Empresa o Establecimiento</label>
+                            <input type="text" id="company" required placeholder="Ej. Hotel Wellington">
+                        </div>
+                        <div class="form__group">
+                            <label for="email">Correo Corporativo</label>
+                            <input type="email" id="email" required placeholder="ejemplo@empresa.com">
+                        </div>
+                        <button type="submit" class="btn btn--secondary btn--full">Solicitar Dossier de Distribución</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 9 Escalones. Todos los derechos reservados. Cultivado y embotellado en España.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let cart = [];
+            const cartToggle = document.getElementById("cartToggle");
+            const cartDrawer = document.getElementById("cartDrawer");
+            const cartClose = document.getElementById("cartClose");
+            const cartItemsContainer = document.getElementById("cartItems");
+            const cartCount = document.getElementById("cartCount");
+            const cartTotalAmount = document.getElementById("cartTotalAmount");
+
+            cartToggle.addEventListener("click", () => cartDrawer.classList.add("cart-drawer--open"));
+            cartClose.addEventListener("click", () => cartDrawer.classList.remove("cart-drawer--open"));
+
+            document.querySelectorAll(".product-card").forEach(card => {
+                const minusBtn = card.querySelector(".qty-minus");
+                const plusBtn = card.querySelector(".qty-plus");
+                const qtyInput = card.querySelector(".qty-input");
+                const addToCartBtn = card.querySelector(".btn--add-to-cart");
+
+                minusBtn.addEventListener("click", () => {
+                    if (parseInt(qtyInput.value) > 1) qtyInput.value = parseInt(qtyInput.value) - 1;
+                });
+                plusBtn.addEventListener("click", () => {
+                    qtyInput.value = parseInt(qtyInput.value) + 1;
+                });
+                addToCartBtn.addEventListener("click", () => {
+                    const id = card.getAttribute("data-id");
+                    const name = card.getAttribute("data-name");
+                    const price = parseFloat(card.getAttribute("data-price"));
+                    const quantity = parseInt(qtyInput.value);
+                    addToCart(id, name, price, quantity);
+                    qtyInput.value = 1;
+                });
+            });
+
+            function addToCart(id, name, price, quantity) {
+                const existingItem = cart.find(item => item.id === id);
+                if (existingItem) { existingItem.quantity += quantity; } 
+                else { cart.push({ id, name, price, quantity }); }
+                updateCartUI();
+                cartDrawer.classList.add("cart-drawer--open");
+            }
+
+            function updateCartUI() {
+                cartItemsContainer.innerHTML = "";
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="cart-drawer__empty">Tu carrito está vacío.</p>';
+                    cartCount.textContent = "0";
+                    cartTotalAmount.textContent = "0.00€";
+                    return;
+                }
+                let total = 0, itemsCount = 0;
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    itemsCount += item.quantity;
+                    const itemElement = document.createElement("div");
+                    itemElement.classList.add("cart-item");
+                    itemElement.innerHTML = `<div><h4>${item.name}</h4><small>${item.quantity}x ${item.price.toFixed(2)}€</small></div><strong>${(item.price * item.quantity).toFixed(2)}€</strong>`;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+                cartCount.textContent = itemsCount;
+                cartTotalAmount.textContent = total.toFixed(2) + "€";
+            }
+
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("scroll-reveal--visible");
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".scroll-reveal").forEach(el => scrollObserver.observe(el));
+
+            document.getElementById("b2bForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                alert("¡Solicitud enviada! Nos pondremos en contacto contigo en breve.");
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>
